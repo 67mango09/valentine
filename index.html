@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine?</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #ffd6e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    transition: background 0.6s;
+  }
+
+  .card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 5;
+  }
+
+  h1 {
+    margin-bottom: 30px;
+  }
+
+  button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    position: relative;
+  }
+
+  #yes {
+    background: #ff4d6d;
+    color: white;
+    margin-right: 10px;
+  }
+
+  #no {
+    background: #ccc;
+  }
+
+  /* hearts */
+  .heart {
+    position: absolute;
+    font-size: 24px;
+    animation: floatUp 5s linear infinite;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-700px); opacity: 0; }
+  }
+
+  /* confetti */
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    animation: fall 3s linear infinite;
+  }
+
+  @keyframes fall {
+    from { transform: translateY(-100px) rotate(0deg); }
+    to { transform: translateY(800px) rotate(360deg); }
+  }
+
+  .gif {
+    width: 150px;
+    margin: 10px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h1 id="text">Will you be my Valentine? 💘</h1>
+  <button id="yes">Yes</button>
+  <button id="no">No</button>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const text = document.getElementById("text");
+const card = document.getElementById("card");
+
+let yesScale = 1;
+let noScale = 1;
+
+const messages = [
+  "please 🥺",
+  "are you sure 😭",
+  "cmonnn 💔",
+  "don’t do this 😔",
+  "LAST chance 😳"
+];
+let msgIndex = 0;
+
+/* NO clicked */
+noBtn.addEventListener("click", () => {
+  yesScale += 0.4;
+  noScale -= 0.15;
+
+  if (noScale < 0.2) noScale = 0.2;
+
+  yesBtn.style.transform = `scale(${yesScale})`;
+  noBtn.style.transform = `scale(${noScale})`;
+
+  text.textContent = messages[msgIndex % messages.length];
+  msgIndex++;
+});
+
+/* YES clicked */
+yesBtn.addEventListener("click", () => {
+  document.body.style.background = "#ff4d6d";
+
+  // make NO run away
+  noBtn.style.position = "absolute";
+  setInterval(() => {
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+  }, 400);
+
+  card.innerHTML = `
+    <h1>YAYYYYY 💖💖💖</h1>
+    <p>You’re my valentine nowww💘</p>
+    <img class="gif" src="https://media.giphy.com/media/l4FGpP4lxGGgK5CBW/giphy.gif">
+    <img class="gif" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+  `;
+
+  startHearts();
+  startConfetti();
+});
+
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.bottom = "0px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }, 200);
+}
+
+function startConfetti() {
+  const colors = ["#fff", "#ffccd5", "#ffe066", "#ffd6e0"];
+  setInterval(() => {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * window.innerWidth + "px";
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDuration = Math.random() * 2 + 2 + "s";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3000);
+  }, 100);
+}
+</script>
+
+</body>
+</html>
